@@ -259,8 +259,6 @@ footer{position:relative;z-index:4;margin-top:80px;border-top:1px solid var(--li
     <div class="status"><i></i> Node online</div>
     <nav class="nav-links" aria-label="Sections">
       <a href="#distribution">Distribution</a>
-      <a href="#connect">Connect</a>
-      <a href="#endpoints">Endpoints</a>
       <a href="#harnesses">Harnesses</a>
       <a href="#models">Models</a>
       <a href="#pricing">Pricing</a>
@@ -277,7 +275,7 @@ footer{position:relative;z-index:4;margin-top:80px;border-top:1px solid var(--li
       <div class="kicker">Node 2099 · Offshore inference grid</div>
       <h1><span class="glitch" data-text="CAYMAN AI">CAYMAN AI</span></h1>
       <p class="hero-sub">Replicant-grade inference. <em>Rain or shine.</em></p>
-      <p class="muted">One OpenAI- and Anthropic-compatible endpoint. 71 models, streaming SSE, tool pass-through and cache-aware pricing. Step out of the rain and into the grid.</p>
+      <p class="muted">71 models, streaming SSE, tool pass-through and cache-aware pricing — available through the routers and marketplaces on the grid. Step out of the rain and into the grid.</p>
       <div class="hero-cta">
         <button class="btn" id="open-connect" type="button">Connect now</button>
       </div>
@@ -285,23 +283,10 @@ footer{position:relative;z-index:4;margin-top:80px;border-top:1px solid var(--li
         <span class="chip hot">OpenAI compatible</span>
         <span class="chip">Anthropic messages</span>
         <span class="chip">SSE streaming</span>
-        <span class="chip">ZDR ready</span>
+        <span class="chip">29 distribution partners</span>
       </div>
     </div>
     <div aria-hidden="true"><div class="reticle"><i></i><i></i><i></i><b></b></div></div>
-  </div>
-  <div style="margin-top:46px" class="reveal">
-    <div class="terminal">
-      <div class="term-bar"><i></i><i></i><i></i><span>cayman@2099:~$</span></div>
-      <div class="term-body mono">
-<span class="c"># one endpoint, every model</span><br>
-<span class="cy">curl</span> https://api.cayman.ai/v1/chat/completions \<br>
-&nbsp;&nbsp;-H <span class="am">"Authorization: Bearer $CAYMAN_API_KEY"</span> \<br>
-&nbsp;&nbsp;-H <span class="am">"Content-Type: application/json"</span> \<br>
-&nbsp;&nbsp;-d <span class="mg">'{"model":"deepseek/deepseek-v4.1-flash","messages":[{"role":"user","content":"Describe the rain."}],"stream":true}'</span><br>
-<span class="c"># 200 OK · text/event-stream · usage on final chunk</span><span class="cursor"></span>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -309,151 +294,21 @@ footer{position:relative;z-index:4;margin-top:80px;border-top:1px solid var(--li
   <div class="reveal">
     <div class="kicker">// 01 · Distribution</div>
     <h2>On the <span>grid</span></h2>
-    <p class="lede">Cayman AI models are listing across the routers, marketplaces and clouds you already use. Availability rolls out per provider; the direct API is always available.</p>
+    <p class="lede">Cayman AI models are listing across the routers, marketplaces and clouds you already use. Availability rolls out per provider — pick the distribution partner you already trust.</p>
   </div>
   <div class="reveal">
     <div class="agg-label">Routers &amp; catalogs</div>
     <div class="agg-grid" id="agg-routers"></div>
-    <div class="agg-label">Direct providers &amp; clouds</div>
+    <div class="agg-label">Hosting partners &amp; clouds</div>
     <div class="agg-grid" id="agg-direct"></div>
-  </div>
-</section>
-
-<section id="connect" class="wrap">
-  <div class="reveal">
-    <div class="kicker">// 02 · Connection</div>
-    <h2>Plug into the <span>grid</span></h2>
-    <p class="lede">Cayman AI speaks the OpenAI and Anthropic wire formats. Point your existing SDK at the base URL, drop in a key, and you are live. No proprietary client, no migration.</p>
-  </div>
-  <div class="split">
-    <div class="stack reveal">
-      <div class="card pad">
-        <div class="label">Base URL</div>
-        <div class="val"><span id="base-url">https://api.cayman.ai/v1</span><button class="copy" data-copy-target="#base-url">COPY</button></div>
-        <p style="color:var(--muted);font-size:13px;margin:10px 0 0">Replace with the endpoint in your welcome email. OpenAI SDKs append paths to this base.</p>
-      </div>
-      <div class="card pad">
-        <div class="label">Authentication</div>
-        <div class="val"><span>Authorization: Bearer ca_live_…</span><button class="copy" data-copy-target="#auth-line">COPY</button></div>
-        <div id="auth-line" hidden>Authorization: Bearer ca_live_YOUR_KEY</div>
-        <p style="color:var(--muted);font-size:13px;margin:10px 0 0">Anthropic clients may send <span class="mono" style="color:var(--amber)">x-api-key</span> instead. Keys are scoped per project.</p>
-      </div>
-      <div class="card pad">
-        <div class="label">Streaming</div>
-        <p style="color:var(--muted);font-size:13px;margin:0">Set <span class="mono" style="color:var(--cyan)">"stream": true</span> on chat, responses or messages. Token usage arrives on the final SSE chunk — no opt-in flag needed.</p>
-      </div>
-    </div>
-    <div class="reveal">
-      <div class="tabs">
-        <div class="tabbar">
-          <button class="tab on" type="button">cURL</button>
-          <button class="tab" type="button">Python</button>
-          <button class="tab" type="button">Node</button>
-          <button class="tab" type="button">Anthropic</button>
-        </div>
-        <div class="panel on">
-          <button class="copy" data-copy-target="#code-curl">COPY</button>
-          <pre id="code-curl"><span class="c">curl</span> https://api.cayman.ai/v1/chat/completions \
-  -H <span class="am">"Authorization: Bearer $CAYMAN_API_KEY"</span> \
-  -H <span class="am">"Content-Type: application/json"</span> \
-  -d <span class="mg">'{
-    "model": "deepseek/deepseek-v4.1-flash",
-    "messages": [{"role":"user","content":"Describe the rain."}],
-    "stream": true
-  }'</span></pre>
-        </div>
-        <div class="panel">
-          <button class="copy" data-copy-target="#code-py">COPY</button>
-          <pre id="code-py"><span class="cy">from</span> openai <span class="cy">import</span> OpenAI
-<span class="cy">import</span> os
-
-client = OpenAI(
-    base_url=<span class="am">"https://api.cayman.ai/v1"</span>,
-    api_key=os.environ[<span class="am">"CAYMAN_API_KEY"</span>],
-)
-
-stream = client.chat.completions.create(
-    model=<span class="am">"z-ai/glm-5.3-flash"</span>,
-    messages=[{<span class="am">"role"</span>: <span class="am">"user"</span>, <span class="am">"content"</span>: <span class="am">"Describe the rain."</span>}],
-    stream=<span class="cy">True</span>,
-)
-<span class="cy">for</span> chunk <span class="cy">in</span> stream:
-    <span class="cy">print</span>(chunk.choices[0].delta.content <span class="cy">or</span> <span class="am">""</span>, end=<span class="am">""</span>)</pre>
-        </div>
-        <div class="panel">
-          <button class="copy" data-copy-target="#code-js">COPY</button>
-          <pre id="code-js"><span class="cy">import</span> OpenAI <span class="cy">from</span> <span class="am">"openai"</span>;
-
-<span class="cy">const</span> client = <span class="cy">new</span> OpenAI({
-  baseURL: <span class="am">"https://api.cayman.ai/v1"</span>,
-  apiKey: process.env.CAYMAN_API_KEY,
-});
-
-<span class="cy">const</span> res = <span class="cy">await</span> client.chat.completions.create({
-  model: <span class="am">"Qwen/Qwen3.8-27B"</span>,
-  messages: [{ role: <span class="am">"user"</span>, content: <span class="am">"Describe the rain."</span> }],
-});
-console.log(res.choices[0].message.content);</pre>
-        </div>
-        <div class="panel">
-          <button class="copy" data-copy-target="#code-anthropic">COPY</button>
-          <pre id="code-anthropic"><span class="cy">import</span> Anthropic <span class="cy">from</span> <span class="am">"@anthropic-ai/sdk"</span>;
-
-<span class="cy">const</span> client = <span class="cy">new</span> Anthropic({
-  baseURL: <span class="am">"https://api.cayman.ai"</span>, <span class="c">// no /v1</span>
-  apiKey: process.env.CAYMAN_API_KEY,
-});
-
-<span class="cy">const</span> msg = <span class="cy">await</span> client.messages.create({
-  model: <span class="am">"deepseek/deepseek-v4.1-flash"</span>,
-  max_tokens: 256,
-  messages: [{ role: <span class="am">"user"</span>, content: <span class="am">"Describe the rain."</span> }],
-});
-console.log(msg.content[0].text);</pre>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="endpoints" class="wrap">
-  <div class="reveal">
-    <div class="kicker">// 03 · Endpoints</div>
-    <h2>Wire <span>map</span></h2>
-    <p class="lede">All routes are relative to the base URL. Text models span chat, responses and messages; each model row below shows which routes it serves.</p>
-  </div>
-  <div class="tablewrap reveal">
-    <table>
-      <thead><tr><th>Method</th><th>Path</th><th>Purpose</th><th>Compatibility</th></tr></thead>
-      <tbody>
-        <tr><td class="mono" style="color:#8ff0c4">GET</td><td class="mono">/v1/models</td><td>List every available model, context window and served routes.</td><td>OpenAI</td></tr>
-        <tr><td class="mono" style="color:#8ff0c4">POST</td><td class="mono">/v1/chat/completions</td><td>Chat, tools pass-through, SSE streaming, usage on final chunk.</td><td>OpenAI</td></tr>
-        <tr><td class="mono" style="color:#8ff0c4">POST</td><td class="mono">/v1/responses</td><td>OpenAI Responses schema for supported OpenAI and open models.</td><td>OpenAI Responses</td></tr>
-        <tr><td class="mono" style="color:#8ff0c4">POST</td><td class="mono">/v1/messages</td><td>Anthropic Messages schema; Claude plus selected open models.</td><td>Anthropic</td></tr>
-        <tr><td class="mono" style="color:#8ff0c4">POST</td><td class="mono">/v1/systemone</td><td>Decision model — state plus typed questions in, probabilities out.</td><td>TypeSafe / Jev</td></tr>
-        <tr><td class="mono" style="color:#8ff0c4">GET</td><td class="mono">/health</td><td>Liveness probe for load balancers and uptime checks.</td><td>—</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="split" style="margin-top:16px">
-    <div class="card pad reveal">
-      <div class="label">Errors</div>
-      <p style="color:var(--muted);font-size:13px;margin:0 0 10px">Standard OpenAI error envelope on most routes; Anthropic envelope on messages.</p>
-      <pre class="mono" style="margin:0;color:#cfe0f2;font-size:12px;white-space:pre-wrap">{"error":{"message":"…","type":"invalid_request_error","code":"…","param":"…"}}</pre>
-      <p style="color:var(--muted);font-size:13px;margin:12px 0 0">400 invalid · 401 auth · 403 policy/region · 413 too large · 422 ZDR unavailable · 429 rate limit · 5xx upstream.</p>
-    </div>
-    <div class="card pad reveal">
-      <div class="label">Zero data retention</div>
-      <p style="color:var(--muted);font-size:13px;margin:0">Send <span class="mono" style="color:var(--cyan)">x-cmd-zdr: 1</span> to enforce zero data retention and no prompt training. If a model has no ZDR-capable upstream, the request fails cleanly with <span class="mono" style="color:var(--amber)">422 cmd_zdr_no_providers</span> rather than silently routing elsewhere.</p>
-    </div>
   </div>
 </section>
 
 <section id="harnesses" class="wrap">
   <div class="reveal">
-    <div class="kicker">// 04 · Agent harnesses</div>
+    <div class="kicker">// 02 · Agent harnesses</div>
     <h2>Bring your own <span>harness</span></h2>
-    <p class="lede">Cayman AI speaks OpenAI and Anthropic, so the tools you already use only need a base URL and a key. Pick yours.</p>
+    <p class="lede">Pick your distribution provider, then point your harness at that provider's endpoint and key. The connection shape is the same across routers.</p>
   </div>
   <div class="card pad reveal">
     <div class="tabs">
@@ -468,50 +323,50 @@ console.log(msg.content[0].text);</pre>
         <button class="tab" type="button">Aider</button>
         <button class="tab" type="button">Roo Code</button>
       </div>
-      <div class="panel on"><button class="copy" data-copy-target="#h-claude">COPY</button><pre id="h-claude">export ANTHROPIC_BASE_URL=https://api.cayman.ai
-export ANTHROPIC_AUTH_TOKEN=ca_live_YOUR_KEY
-claude --model deepseek/deepseek-v4.1-flash</pre></div>
+      <div class="panel on"><button class="copy" data-copy-target="#h-claude">COPY</button><pre id="h-claude">export ANTHROPIC_BASE_URL=https://YOUR-AGGREGATOR
+export ANTHROPIC_AUTH_TOKEN=YOUR_AGGREGATOR_KEY
+claude --model YOUR_MODEL_ID</pre></div>
       <div class="panel"><button class="copy" data-copy-target="#h-cline">COPY</button><pre id="h-cline">Provider    OpenAI Compatible
-Base URL    https://api.cayman.ai/v1
-API Key     ca_live_YOUR_KEY
-Model ID    deepseek/deepseek-v4.1-flash</pre></div>
+Base URL    https://YOUR-AGGREGATOR/v1
+API Key     YOUR_AGGREGATOR_KEY
+Model ID    YOUR_MODEL_ID</pre></div>
       <div class="panel"><button class="copy" data-copy-target="#h-copilot">COPY</button><pre id="h-copilot">VS Code -> Copilot Chat -> model picker -> Manage Models
 Choose "OpenAI Compatible"
 
-Base URL    https://api.cayman.ai/v1
-API Key     ca_live_YOUR_KEY
-Model       deepseek/deepseek-v4.1-flash
+Base URL    https://YOUR-AGGREGATOR/v1
+API Key     YOUR_AGGREGATOR_KEY
+Model       YOUR_MODEL_ID
 
 # Requires a Copilot build with bring-your-own-key enabled.</pre></div>
       <div class="panel"><button class="copy" data-copy-target="#h-cursor">COPY</button><pre id="h-cursor">Settings -> Models
 
-OpenAI API Key             ca_live_YOUR_KEY
-Override OpenAI Base URL   https://api.cayman.ai/v1
-Add model                  deepseek/deepseek-v4.1-flash</pre></div>
-      <div class="panel"><button class="copy" data-copy-target="#h-codex">COPY</button><pre id="h-codex">export CAYMAN_API_KEY=ca_live_YOUR_KEY
+OpenAI API Key             YOUR_AGGREGATOR_KEY
+Override OpenAI Base URL   https://YOUR-AGGREGATOR/v1
+Add model                  YOUR_MODEL_ID</pre></div>
+      <div class="panel"><button class="copy" data-copy-target="#h-codex">COPY</button><pre id="h-codex">export AGGREGATOR_API_KEY=YOUR_AGGREGATOR_KEY
 
 # ~/.codex/config.toml
-model = "deepseek/deepseek-v4.1-flash"
-model_provider = "cayman"
+model = "YOUR_MODEL_ID"
+model_provider = "aggregator"
 
-[model_providers.cayman]
+[model_providers.aggregator]
 name = "Cayman AI"
-base_url = "https://api.cayman.ai/v1"
-env_key = "CAYMAN_API_KEY"
+base_url = "https://YOUR-AGGREGATOR/v1"
+env_key = "AGGREGATOR_API_KEY"
 wire_api = "chat"</pre></div>
       <div class="panel"><button class="copy" data-copy-target="#h-opencode">COPY</button><pre id="h-opencode">// opencode.json
 {
   "$schema": "https://opencode.ai/config.json",
   "provider": {
-    "cayman": {
+    "aggregator": {
       "npm": "@ai-sdk/openai-compatible",
       "name": "Cayman AI",
       "options": {
-        "baseURL": "https://api.cayman.ai/v1",
-        "apiKey": "{env:CAYMAN_API_KEY}"
+        "baseURL": "https://YOUR-AGGREGATOR/v1",
+        "apiKey": "{env:AGGREGATOR_API_KEY}"
       },
       "models": {
-        "deepseek/deepseek-v4.1-flash": { "name": "DeepSeek V4.1 Flash" }
+        "YOUR_MODEL_ID": { "name": "DeepSeek V4.1 Flash" }
       }
     }
   }
@@ -520,29 +375,29 @@ wire_api = "chat"</pre></div>
 {
   "models": [
     {
-      "title": "Cayman AI",
+      "title": "Cayman AI via aggregator",
       "provider": "openai",
-      "model": "deepseek/deepseek-v4.1-flash",
-      "apiBase": "https://api.cayman.ai/v1",
-      "apiKey": "ca_live_YOUR_KEY"
+      "model": "YOUR_MODEL_ID",
+      "apiBase": "https://YOUR-AGGREGATOR/v1",
+      "apiKey": "YOUR_AGGREGATOR_KEY"
     }
   ]
 }</pre></div>
-      <div class="panel"><button class="copy" data-copy-target="#h-aider">COPY</button><pre id="h-aider">export OPENAI_API_BASE=https://api.cayman.ai/v1
-export OPENAI_API_KEY=ca_live_YOUR_KEY
-aider --model openai/deepseek/deepseek-v4.1-flash</pre></div>
+      <div class="panel"><button class="copy" data-copy-target="#h-aider">COPY</button><pre id="h-aider">export OPENAI_API_BASE=https://YOUR-AGGREGATOR/v1
+export OPENAI_API_KEY=YOUR_AGGREGATOR_KEY
+aider --model openai/YOUR_MODEL_ID</pre></div>
       <div class="panel"><button class="copy" data-copy-target="#h-roo">COPY</button><pre id="h-roo">Provider    OpenAI Compatible
-Base URL    https://api.cayman.ai/v1
-API Key     ca_live_YOUR_KEY
-Model ID    deepseek/deepseek-v4.1-flash</pre></div>
+Base URL    https://YOUR-AGGREGATOR/v1
+API Key     YOUR_AGGREGATOR_KEY
+Model ID    YOUR_MODEL_ID</pre></div>
     </div>
-    <p class="hint">Model IDs are namespaced — copy the exact ID from the catalog. Any OpenAI- or Anthropic-compatible client works; these are the popular ones.</p>
+    <p class="hint">Base URL, key and model ID are issued by your aggregator. Capabilities and Anthropic Messages support depend on the provider.</p>
   </div>
 </section>
 
 <section id="models" class="wrap">
   <div class="reveal">
-    <div class="kicker">// 05 · Model catalog</div>
+    <div class="kicker">// 03 · Model catalog</div>
     <h2>Choose your <span>replicant</span></h2>
     <p class="lede">71 text models, priced per 1M tokens. Sorted by input price — deliberately not the order of the upstream plan. Filter by family, search by name or endpoint.</p>
   </div>
@@ -569,7 +424,7 @@ Model ID    deepseek/deepseek-v4.1-flash</pre></div>
 
 <section id="pricing" class="wrap">
   <div class="reveal">
-    <div class="kicker">// 06 · Pricing</div>
+    <div class="kicker">// 04 · Pricing</div>
     <h2>Pay for <span>signal</span>, not noise</h2>
     <p class="lede">Usage-based, per 1M tokens. No seats, no platform fee on inference. Bring a workload and we will size it.</p>
   </div>
@@ -619,18 +474,18 @@ Model ID    deepseek/deepseek-v4.1-flash</pre></div>
 
 <section id="faq" class="wrap">
   <div class="reveal">
-    <div class="kicker">// 07 · FAQ</div>
+    <div class="kicker">// 05 · FAQ</div>
     <h2>Questions from the <span>precinct</span></h2>
   </div>
   <div class="reveal">
-    <details open><summary>Is Cayman AI a drop-in replacement for OpenAI?</summary><p>Yes for chat and responses: point the OpenAI SDK at the base URL and use a Cayman key. Anthropic clients use the messages route with the same key.</p></details>
+    <details open><summary>How do I connect to Cayman AI?</summary><p>Through a distribution partner. Pick a router or marketplace from the grid, add the Cayman AI models to your workspace, and use that provider's endpoint and key. There is no separate Cayman API endpoint.</p></details>
     <details><summary>Which models are available?</summary><p>71 text models across DeepSeek, GLM, Qwen, Kimi, MiniMax, Claude, GPT, Gemini, Grok and more. The catalog above shows context, per-1M pricing and the routes each model serves.</p></details>
     <details><summary>Do you support streaming?</summary><p>Yes. Set <span class="mono">stream: true</span> on chat, responses or messages. Usage arrives on the final SSE chunk automatically.</p></details>
     <details><summary>Do you support tool calling and structured output?</summary><p>Tool arrays pass through on chat and responses. Whether a specific model supports tools, structured output or reasoning depends on the upstream model; check the model's behavior before relying on it.</p></details>
     <details><summary>Do you offer embeddings, image or audio models?</summary><p>Not today. Cayman AI is text-first: chat, responses, messages and the decision endpoint. We will announce other modalities when they land.</p></details>
-    <details><summary>How do I get access?</summary><p>Cayman AI models are available through the distribution network above. For the direct API, email <a href="mailto:keys@cayman.ai">keys@cayman.ai</a> with your use case and expected volume; keys are issued per project and the welcome email contains the live base URL.</p></details>
-    <details><summary>Can I request zero data retention?</summary><p>Yes. Send <span class="mono">x-cmd-zdr: 1</span> on any request. Requests route only through ZDR-capable upstreams; if none exists, the request fails rather than falling back.</p></details>
-    <details><summary>How does billing work?</summary><p>Usage-based, metered per 1M input, output and cache-read tokens at the model's rate. No platform fee on inference. Enterprise terms are available.</p></details>
+    <details><summary>How do I get access?</summary><p>Cayman AI models are available through the distribution network above. Pick a provider and use its key; no separate Cayman account is required.</p></details>
+    <details><summary>Is zero data retention available?</summary><p>ZDR depends on your distribution provider and the upstream route. Ask your provider whether the Cayman AI model you are calling is covered.</p></details>
+    <details><summary>How does billing work?</summary><p>Billing is handled by your distribution provider. Cayman AI model rates are per 1M input, output and cache-read tokens as listed in the catalog.</p></details>
   </div>
 </section>
 </main>
@@ -644,7 +499,6 @@ Model ID    deepseek/deepseek-v4.1-flash</pre></div>
     <nav aria-label="Footer">
       <a href="mailto:keys@cayman.ai">keys@cayman.ai</a>
       <a href="#distribution">Distribution</a>
-      <a href="#connect">Connect</a>
       <a href="#harnesses">Harnesses</a>
       <a href="#models">Models</a>
       <a href="#pricing">Pricing</a>
@@ -665,11 +519,10 @@ Model ID    deepseek/deepseek-v4.1-flash</pre></div>
     <button class="modal-x" type="button" data-close aria-label="Close">×</button>
   </div>
   <div class="modal-body">
-    <p>Cayman AI models are listing across these routers, marketplaces and clouds. Pick one to connect — or use the direct API.</p>
+    <p>Cayman AI models are listing across these routers, marketplaces and clouds. Pick one to connect.</p>
     <div id="modal-agg"></div>
   </div>
   <div class="modal-actions">
-    <a class="btn" href="#connect" data-close>Direct API</a>
     <button class="btn ghost" type="button" data-close>Close</button>
   </div>
 </dialog>
@@ -801,7 +654,7 @@ document.getElementById('agg-routers').innerHTML = routers.map(aggLink).join('')
 document.getElementById('agg-direct').innerHTML = direct.map(aggLink).join('');
 document.getElementById('modal-agg').innerHTML =
   `<div class="agg-label">Routers &amp; catalogs</div><div class="agg-grid">${routers.map(aggLink).join('')}</div>` +
-  `<div class="agg-label">Direct providers &amp; clouds</div><div class="agg-grid">${direct.map(aggLink).join('')}</div>`;
+  `<div class="agg-label">Hosting partners &amp; clouds</div><div class="agg-grid">${direct.map(aggLink).join('')}</div>`;
 const connectModal = document.getElementById('connect-modal');
 const openConnect = document.getElementById('open-connect');
 const closeConnect = () => {
@@ -874,7 +727,7 @@ document.querySelectorAll('.preset').forEach(b => b.addEventListener('click', ()
 calc();
 
 /* ---------- default model select ---------- */
-const preferred = MODELS.find(m => m.id === 'deepseek/deepseek-v4.1-flash');
+const preferred = MODELS.find(m => m.id === 'YOUR_MODEL_ID');
 if (preferred) { calcSel.value = preferred.id; calc(); }
 </script>
 </body>
