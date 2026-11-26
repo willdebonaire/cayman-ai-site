@@ -67,6 +67,7 @@ body.fx-off #rain{opacity:.15}
 @keyframes pulse{50%{opacity:.35;transform:scale(.8)}}
 /* shared */
 section{position:relative;padding:92px 0 8px;scroll-margin-top:78px}
+section.wrap{padding-top:92px;padding-bottom:8px}
 .kicker{font:12px "Share Tech Mono",monospace;letter-spacing:.32em;text-transform:uppercase;color:var(--cyan);opacity:.85;margin-bottom:14px}
 h2{font-family:Orbitron,sans-serif;font-size:clamp(1.7rem,3.4vw,2.6rem);letter-spacing:.06em;margin:0 0 10px;color:#eafcff;text-shadow:0 0 24px rgba(0,234,255,.25)}
 h2 span{color:var(--magenta)}
@@ -166,7 +167,7 @@ input.search{flex:1;min-width:220px}
 input.search:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,234,255,.1)}
 .count{color:var(--muted);font:11px "Share Tech Mono",monospace;letter-spacing:.12em;text-transform:uppercase;margin-left:auto;align-self:center}
 /* pricing */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:18px}
 .plan{padding:20px}
 .plan h3{font-family:Orbitron,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px;color:var(--cyan)}
 .plan .big{font-family:Orbitron,sans-serif;font-size:28px;color:#eafcff;margin:0 0 6px;text-shadow:0 0 20px rgba(0,234,255,.35)}
@@ -187,6 +188,30 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .preset{font:10px "Share Tech Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:6px 9px;border-radius:5px;border:1px solid var(--line);background:rgba(0,234,255,.05);color:var(--cyan);cursor:pointer}
 .preset:hover{border-color:var(--cyan)}
+/* distribution */
+.agg-label{font:10px "Share Tech Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+.agg-label:first-child{margin-top:0}
+.agg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px}
+.agg{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:rgba(8,12,20,.62);color:#c9d8e8;font-size:13.5px;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.agg:hover{border-color:rgba(255,47,146,.5);background:rgba(255,47,146,.06);color:#fff;transform:translateY(-1px);box-shadow:0 12px 30px -22px var(--magenta)}
+.agg i{font-style:normal;font-family:"Share Tech Mono",monospace;color:var(--cyan);font-size:12px}
+/* modal */
+dialog{border:1px solid rgba(0,234,255,.3);border-radius:16px;background:linear-gradient(180deg,#0b111a,#070b12);color:var(--ink);padding:0;max-width:760px;width:calc(100% - 32px);max-height:86vh;display:flex;flex-direction:column;box-shadow:0 40px 120px -30px rgba(0,234,255,.35)}
+dialog::backdrop{background:rgba(2,4,8,.8);backdrop-filter:blur(6px)}
+dialog[open]{animation:modalIn .25s ease-out}
+@keyframes modalIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.modal-head .kicker{margin-bottom:2px}
+.modal-head h3{font-family:Orbitron,sans-serif;font-size:15px;letter-spacing:.1em;text-transform:uppercase;margin:0}
+.modal-x{background:none;border:1px solid var(--line);color:var(--muted);width:34px;height:34px;border-radius:8px;font-size:20px;line-height:1;cursor:pointer}
+.modal-x:hover{border-color:var(--magenta);color:#fff}
+.modal-body{padding:18px 20px;overflow:auto;flex:1 1 auto;min-height:0}
+.modal-body p{color:var(--muted);font-size:13.5px;margin:0 0 12px}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;padding:14px 20px;border-top:1px solid var(--line);flex:0 0 auto}
+/* harness */
+.hint{color:var(--muted);font-size:12.5px;margin:14px 0 0}
+.plan.enterprise{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.plan.enterprise .btn{margin-top:auto}
 /* faq */
 details{border:1px solid var(--line);border-radius:10px;background:rgba(8,12,20,.7);margin-bottom:8px;overflow:hidden}
 summary{cursor:pointer;padding:14px 16px;font-weight:600;color:#dfeaf6;list-style:none;display:flex;justify-content:space-between;gap:10px}
@@ -231,11 +256,12 @@ footer{position:relative;z-index:4;margin-top:80px;border-top:1px solid var(--li
     <a class="brand" href="#top">CAYMAN<b>//</b>AI</a>
     <div class="status"><i></i> Node online</div>
     <nav class="nav-links" aria-label="Sections">
+      <a href="#distribution">Distribution</a>
       <a href="#connect">Connect</a>
       <a href="#endpoints">Endpoints</a>
+      <a href="#harnesses">Harnesses</a>
       <a href="#models">Models</a>
       <a href="#pricing">Pricing</a>
-      <a href="#limits">Limits</a>
       <a href="#faq">FAQ</a>
     </nav>
     <button class="fx-btn" id="fx-toggle" type="button" aria-label="Toggle visual effects">FX: ON</button>
@@ -251,8 +277,7 @@ footer{position:relative;z-index:4;margin-top:80px;border-top:1px solid var(--li
       <p class="hero-sub">Replicant-grade inference. <em>Rain or shine.</em></p>
       <p class="muted">One OpenAI- and Anthropic-compatible endpoint. 71 models, streaming SSE, tool pass-through and cache-aware pricing. Step out of the rain and into the grid.</p>
       <div class="hero-cta">
-        <a class="btn" href="mailto:keys@cayman.ai?subject=Cayman%20AI%20API%20key">Get an API key</a>
-        <a class="btn ghost" href="#connect">Connect now</a>
+        <button class="btn" id="open-connect" type="button">Connect now</button>
       </div>
       <div class="chips">
         <span class="chip hot">OpenAI compatible</span>
@@ -278,9 +303,23 @@ footer{position:relative;z-index:4;margin-top:80px;border-top:1px solid var(--li
   </div>
 </section>
 
+<section id="distribution" class="wrap">
+  <div class="reveal">
+    <div class="kicker">// 01 · Distribution</div>
+    <h2>On the <span>grid</span></h2>
+    <p class="lede">Cayman AI models are listing across the routers, marketplaces and clouds you already use. Availability rolls out per provider; the direct API is always available.</p>
+  </div>
+  <div class="reveal">
+    <div class="agg-label">Routers &amp; catalogs</div>
+    <div class="agg-grid" id="agg-routers"></div>
+    <div class="agg-label">Direct providers &amp; clouds</div>
+    <div class="agg-grid" id="agg-direct"></div>
+  </div>
+</section>
+
 <section id="connect" class="wrap">
   <div class="reveal">
-    <div class="kicker">// 01 · Connection</div>
+    <div class="kicker">// 02 · Connection</div>
     <h2>Plug into the <span>grid</span></h2>
     <p class="lede">Cayman AI speaks the OpenAI and Anthropic wire formats. Point your existing SDK at the base URL, drop in a key, and you are live. No proprietary client, no migration.</p>
   </div>
@@ -377,7 +416,7 @@ console.log(msg.content[0].text);</pre>
 
 <section id="endpoints" class="wrap">
   <div class="reveal">
-    <div class="kicker">// 02 · Endpoints</div>
+    <div class="kicker">// 03 · Endpoints</div>
     <h2>Wire <span>map</span></h2>
     <p class="lede">All routes are relative to the base URL. Text models span chat, responses and messages; each model row below shows which routes it serves.</p>
   </div>
@@ -408,9 +447,100 @@ console.log(msg.content[0].text);</pre>
   </div>
 </section>
 
+<section id="harnesses" class="wrap">
+  <div class="reveal">
+    <div class="kicker">// 04 · Agent harnesses</div>
+    <h2>Bring your own <span>harness</span></h2>
+    <p class="lede">Cayman AI speaks OpenAI and Anthropic, so the tools you already use only need a base URL and a key. Pick yours.</p>
+  </div>
+  <div class="card pad reveal">
+    <div class="tabs">
+      <div class="tabbar">
+        <button class="tab on" type="button">Claude Code</button>
+        <button class="tab" type="button">Cline</button>
+        <button class="tab" type="button">GitHub Copilot</button>
+        <button class="tab" type="button">Cursor</button>
+        <button class="tab" type="button">Codex CLI</button>
+        <button class="tab" type="button">OpenCode</button>
+        <button class="tab" type="button">Continue</button>
+        <button class="tab" type="button">Aider</button>
+        <button class="tab" type="button">Roo Code</button>
+      </div>
+      <div class="panel on"><button class="copy" data-copy-target="#h-claude">COPY</button><pre id="h-claude">export ANTHROPIC_BASE_URL=https://api.cayman.ai
+export ANTHROPIC_AUTH_TOKEN=ca_live_YOUR_KEY
+claude --model deepseek/deepseek-v4.1-flash</pre></div>
+      <div class="panel"><button class="copy" data-copy-target="#h-cline">COPY</button><pre id="h-cline">Provider    OpenAI Compatible
+Base URL    https://api.cayman.ai/v1
+API Key     ca_live_YOUR_KEY
+Model ID    deepseek/deepseek-v4.1-flash</pre></div>
+      <div class="panel"><button class="copy" data-copy-target="#h-copilot">COPY</button><pre id="h-copilot">VS Code -> Copilot Chat -> model picker -> Manage Models
+Choose "OpenAI Compatible"
+
+Base URL    https://api.cayman.ai/v1
+API Key     ca_live_YOUR_KEY
+Model       deepseek/deepseek-v4.1-flash
+
+# Requires a Copilot build with bring-your-own-key enabled.</pre></div>
+      <div class="panel"><button class="copy" data-copy-target="#h-cursor">COPY</button><pre id="h-cursor">Settings -> Models
+
+OpenAI API Key             ca_live_YOUR_KEY
+Override OpenAI Base URL   https://api.cayman.ai/v1
+Add model                  deepseek/deepseek-v4.1-flash</pre></div>
+      <div class="panel"><button class="copy" data-copy-target="#h-codex">COPY</button><pre id="h-codex">export CAYMAN_API_KEY=ca_live_YOUR_KEY
+
+# ~/.codex/config.toml
+model = "deepseek/deepseek-v4.1-flash"
+model_provider = "cayman"
+
+[model_providers.cayman]
+name = "Cayman AI"
+base_url = "https://api.cayman.ai/v1"
+env_key = "CAYMAN_API_KEY"
+wire_api = "chat"</pre></div>
+      <div class="panel"><button class="copy" data-copy-target="#h-opencode">COPY</button><pre id="h-opencode">// opencode.json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "cayman": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Cayman AI",
+      "options": {
+        "baseURL": "https://api.cayman.ai/v1",
+        "apiKey": "{env:CAYMAN_API_KEY}"
+      },
+      "models": {
+        "deepseek/deepseek-v4.1-flash": { "name": "DeepSeek V4.1 Flash" }
+      }
+    }
+  }
+}</pre></div>
+      <div class="panel"><button class="copy" data-copy-target="#h-continue">COPY</button><pre id="h-continue">// ~/.continue/config.json
+{
+  "models": [
+    {
+      "title": "Cayman AI",
+      "provider": "openai",
+      "model": "deepseek/deepseek-v4.1-flash",
+      "apiBase": "https://api.cayman.ai/v1",
+      "apiKey": "ca_live_YOUR_KEY"
+    }
+  ]
+}</pre></div>
+      <div class="panel"><button class="copy" data-copy-target="#h-aider">COPY</button><pre id="h-aider">export OPENAI_API_BASE=https://api.cayman.ai/v1
+export OPENAI_API_KEY=ca_live_YOUR_KEY
+aider --model openai/deepseek/deepseek-v4.1-flash</pre></div>
+      <div class="panel"><button class="copy" data-copy-target="#h-roo">COPY</button><pre id="h-roo">Provider    OpenAI Compatible
+Base URL    https://api.cayman.ai/v1
+API Key     ca_live_YOUR_KEY
+Model ID    deepseek/deepseek-v4.1-flash</pre></div>
+    </div>
+    <p class="hint">Model IDs are namespaced — copy the exact ID from the catalog. Any OpenAI- or Anthropic-compatible client works; these are the popular ones.</p>
+  </div>
+</section>
+
 <section id="models" class="wrap">
   <div class="reveal">
-    <div class="kicker">// 03 · Model catalog</div>
+    <div class="kicker">// 05 · Model catalog</div>
     <h2>Choose your <span>replicant</span></h2>
     <p class="lede">71 text models, priced per 1M tokens. Sorted by input price — deliberately not the order of the upstream plan. Filter by family, search by name or endpoint.</p>
   </div>
@@ -437,7 +567,7 @@ console.log(msg.content[0].text);</pre>
 
 <section id="pricing" class="wrap">
   <div class="reveal">
-    <div class="kicker">// 04 · Pricing</div>
+    <div class="kicker">// 06 · Pricing</div>
     <h2>Pay for <span>signal</span>, not noise</h2>
     <p class="lede">Usage-based, per 1M tokens. No seats, no platform fee on inference. Bring a workload and we will size it.</p>
   </div>
@@ -448,17 +578,10 @@ console.log(msg.content[0].text);</pre>
       <p>Pay as you go. Start small, scale when the rain hits.</p>
       <ul><li>All 71 models</li><li>Streaming + tool pass-through</li><li>Per-request usage metering</li><li>ZDR header supported</li></ul>
     </div>
-    <div class="card plan reveal">
-      <h3>Volume</h3>
-      <div class="big">Custom</div>
-      <p>Committed spend, priority routing, and higher fair-use windows.</p>
-      <ul><li>Volume discounts</li><li>Higher rate windows</li><li>Dedicated support channel</li><li>Invoicing available</li></ul>
-    </div>
-    <div class="card plan reveal">
-      <h3>Reserved</h3>
-      <div class="big">Enterprise</div>
-      <p>For fleets that need guarantees and a human on the line.</p>
-      <ul><li>Reserved concurrency</li><li>Custom models &amp; LoRAs</li><li>Security review</li><li>99.9% SLA target</li></ul>
+    <div class="card plan enterprise reveal">
+      <h3>Enterprise</h3>
+      <p>Reserved capacity, custom models and a human on the line.</p>
+      <a class="btn magenta" href="mailto:keys@cayman.ai?subject=Cayman%20AI%20Enterprise">Email us</a>
     </div>
   </div>
   <div class="card pad reveal">
@@ -492,32 +615,9 @@ console.log(msg.content[0].text);</pre>
   </div>
 </section>
 
-<section id="limits" class="wrap">
-  <div class="reveal">
-    <div class="kicker">// 05 · Limits</div>
-    <h2>Fair-use <span>windows</span></h2>
-    <p class="lede">Default windows protect the grid from runaway loops. They are per key and reset on a rolling basis; volume and enterprise keys can raise them.</p>
-  </div>
-  <div class="tablewrap reveal">
-    <table>
-      <thead><tr><th>Window</th><th>Default ceiling</th><th>Notes</th></tr></thead>
-      <tbody>
-        <tr><td>5 hours</td><td class="mono">$20</td><td>Burst protection for agents.</td></tr>
-        <tr><td>7 days</td><td class="mono">$50</td><td>Weekly smoothing.</td></tr>
-        <tr><td>30 days</td><td class="mono">$100</td><td>Monthly per-key budget; custom limits available.</td></tr>
-        <tr><td>Request body</td><td class="mono">32 MiB</td><td>Base64 images are the usual culprit.</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="split" style="margin-top:16px">
-    <div class="card pad reveal"><div class="label">Exceeding limits</div><p style="color:var(--muted);font-size:13px;margin:0">Past a window the key returns <span class="mono" style="color:var(--amber)">429 rate_limit_error</span>. Retry with backoff or contact us to raise the ceiling. Other models on the key stay available when one upstream is unavailable.</p></div>
-    <div class="card pad reveal"><div class="label">Capacity</div><p style="color:var(--muted);font-size:13px;margin:0">Routing is health-aware and shifts traffic across upstream capacity. Return a 429 rather than queueing, and stream tokens as they are produced, to keep latency and throughput metrics honest.</p></div>
-  </div>
-</section>
-
 <section id="faq" class="wrap">
   <div class="reveal">
-    <div class="kicker">// 06 · FAQ</div>
+    <div class="kicker">// 07 · FAQ</div>
     <h2>Questions from the <span>precinct</span></h2>
   </div>
   <div class="reveal">
@@ -526,9 +626,9 @@ console.log(msg.content[0].text);</pre>
     <details><summary>Do you support streaming?</summary><p>Yes. Set <span class="mono">stream: true</span> on chat, responses or messages. Usage arrives on the final SSE chunk automatically.</p></details>
     <details><summary>Do you support tool calling and structured output?</summary><p>Tool arrays pass through on chat and responses. Whether a specific model supports tools, structured output or reasoning depends on the upstream model; check the model's behavior before relying on it.</p></details>
     <details><summary>Do you offer embeddings, image or audio models?</summary><p>Not today. Cayman AI is text-first: chat, responses, messages and the decision endpoint. We will announce other modalities when they land.</p></details>
-    <details><summary>How do I get an API key?</summary><p>Email <a href="mailto:keys@cayman.ai">keys@cayman.ai</a> with your use case and expected volume. Keys are issued per project; the welcome email contains the live base URL.</p></details>
+    <details><summary>How do I get access?</summary><p>Cayman AI models are available through the distribution network above. For the direct API, email <a href="mailto:keys@cayman.ai">keys@cayman.ai</a> with your use case and expected volume; keys are issued per project and the welcome email contains the live base URL.</p></details>
     <details><summary>Can I request zero data retention?</summary><p>Yes. Send <span class="mono">x-cmd-zdr: 1</span> on any request. Requests route only through ZDR-capable upstreams; if none exists, the request fails rather than falling back.</p></details>
-    <details><summary>How does billing work?</summary><p>Usage-based, metered per 1M input, output and cache-read tokens at the model's rate. No platform fee on inference. Volume and enterprise plans are available.</p></details>
+    <details><summary>How does billing work?</summary><p>Usage-based, metered per 1M input, output and cache-read tokens at the model's rate. No platform fee on inference. Enterprise terms are available.</p></details>
   </div>
 </section>
 </main>
@@ -541,7 +641,9 @@ console.log(msg.content[0].text);</pre>
     </div>
     <nav aria-label="Footer">
       <a href="mailto:keys@cayman.ai">keys@cayman.ai</a>
+      <a href="#distribution">Distribution</a>
       <a href="#connect">Connect</a>
+      <a href="#harnesses">Harnesses</a>
       <a href="#models">Models</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
@@ -551,6 +653,24 @@ console.log(msg.content[0].text);</pre>
     © 2026 Cayman AI. Usage is subject to the service terms and acceptable-use policy. Model names and marks belong to their respective owners. This page's visual style is an original cyberpunk tribute and is not affiliated with or endorsed by Alcon Entertainment or the Blade Runner franchise.
   </div>
 </footer>
+
+<dialog id="connect-modal" aria-labelledby="connect-modal-title">
+  <div class="modal-head">
+    <div>
+      <div class="kicker">// Distribution</div>
+      <h3 id="connect-modal-title">Connect through the grid</h3>
+    </div>
+    <button class="modal-x" type="button" data-close aria-label="Close">×</button>
+  </div>
+  <div class="modal-body">
+    <p>Cayman AI models are listing across these routers, marketplaces and clouds. Pick one to connect — or use the direct API.</p>
+    <div id="modal-agg"></div>
+  </div>
+  <div class="modal-actions">
+    <a class="btn" href="#connect" data-close>Direct API</a>
+    <button class="btn ghost" type="button" data-close>Close</button>
+  </div>
+</dialog>
 
 <script>
 const MODELS = [{"name":"Qwen 3.7 Flash","id":"Qwen/Qwen3.7-Flash","ctx":"1M","ctxNum":1000000,"in":0.027,"out":0.117,"cr":0.006,"ep":["/chat/completions","/responses"],"fam":"Qwen"},{"name":"Tencent Hy4 Flash","id":"tencent/hy4-flash","ctx":"1M","ctxNum":1000000,"in":0.04725,"out":0.189675,"cr":0.003,"ep":["/chat/completions"],"fam":"Tencent"},{"name":"Inkling 2 Mini","id":"thinkingmachines/inkling-2-mini","ctx":"1M","ctxNum":1000000,"in":0.0675,"out":0.27,"cr":0.015,"ep":["/chat/completions"],"fam":"Inkling"},{"name":"Step 3.5 Flash","id":"stepfun/Step-3.5-Flash","ctx":"262K","ctxNum":262000,"in":0.0855,"out":0.27,"cr":0.02,"ep":["/chat/completions","/responses"],"fam":"Step"},{"name":"Muse Spark 1.2 Contributor","id":"meta/muse-spark-1.2-contributor","ctx":"1M","ctxNum":1000000,"in":0.09,"out":0.18,"cr":0.002,"ep":["/chat/completions","/responses"],"fam":"Muse"},{"name":"Muse Spark 1.3 Contributor","id":"meta/muse-spark-1.3-contributor","ctx":"1M","ctxNum":1000000,"in":0.09,"out":0.18,"cr":0.002,"ep":["/chat/completions","/responses"],"fam":"Muse"},{"name":"Claude Haiku 5.5","id":"claude-haiku-5-5","ctx":"1M","ctxNum":1000000,"in":0.09,"out":0.45,"cr":0.01,"ep":["/messages"],"fam":"Claude"},{"name":"GPT-6 Luna","id":"gpt-6-luna","ctx":"1.1M","ctxNum":1100000,"in":0.09,"out":0.45,"cr":0.01,"ep":["/chat/completions","/responses"],"fam":"GPT"},{"name":"Muse Ember","id":"meta/muse-ember","ctx":"1M","ctxNum":1000000,"in":0.09,"out":0.45,"cr":0.004,"ep":["/chat/completions","/responses"],"fam":"Muse"},{"name":"Tencent Hy3","id":"tencent/hy3-paid","ctx":"262K","ctxNum":262000,"in":0.0927,"out":0.378,"cr":0.035,"ep":["/chat/completions","/responses"],"fam":"Tencent"},{"name":"DeepSeek V4 Flash","id":"deepseek/deepseek-v4-flash","ctx":"1M","ctxNum":1000000,"in":0.099,"out":0.198,"cr":0.003,"ep":["/chat/completions","/responses"],"fam":"DeepSeek"},{"name":"MiMo V2.6 Flash","id":"xiaomi/mimo-v2.6-flash","ctx":"1M","ctxNum":1000000,"in":0.126,"out":0.252,"cr":0.0028,"ep":["/chat/completions","/responses"],"fam":"MiMo"},{"name":"Qwen 3.8 Flash","id":"Qwen/Qwen3.8-Flash","ctx":"1M","ctxNum":1000000,"in":0.135,"out":0.423,"cr":0.016,"ep":["/chat/completions"],"fam":"Qwen"},{"name":"Qwen 3.8 Omni Flash","id":"Qwen/Qwen3.8-Omni-Flash","ctx":"1M","ctxNum":1000000,"in":0.135,"out":0.423,"cr":0.016,"ep":["/chat/completions","/responses"],"fam":"Qwen"},{"name":"GLM-5.3 Flash","id":"z-ai/glm-5.3-flash","ctx":"1M","ctxNum":1000000,"in":0.135,"out":0.45,"cr":0.03,"ep":["/chat/completions","/messages"],"fam":"GLM"},{"name":"MiniMax M3.1 Flash","id":"minimax/minimax-m3.1-flash","ctx":"1M","ctxNum":1000000,"in":0.135,"out":0.54,"cr":0.015,"ep":["/chat/completions"],"fam":"MiniMax"},{"name":"Nemotron 3.5 Super VL","id":"nvidia/nemotron-3.5-super-vl","ctx":"262K","ctxNum":262000,"in":0.18,"out":0.45,"cr":0.04,"ep":["/chat/completions","/responses"],"fam":"Nemotron"},{"name":"Step 3.7 Flash","id":"stepfun/Step-3.7-Flash","ctx":"256K","ctxNum":256000,"in":0.18,"out":1.035,"cr":0.04,"ep":["/chat/completions","/responses"],"fam":"Step"},{"name":"GPT-5.6 Luna","id":"gpt-5.6-luna","ctx":"1.1M","ctxNum":1100000,"in":0.18,"out":1.08,"cr":0.02,"ep":["/chat/completions","/responses"],"fam":"GPT"},{"name":"Ornith 1.5 122B","id":"ornith/ornith-1.5-122b","ctx":"262K","ctxNum":262000,"in":0.189,"out":1.224,"cr":0.02,"ep":["/chat/completions"],"fam":"Ornith"},{"name":"DeepSeek V4 Flash Vision","id":"deepseek/deepseek-v4-flash-vision-exp","ctx":"1M","ctxNum":1000000,"in":0.19404,"out":0.58212,"cr":0.003,"ep":["/chat/completions","/responses"],"fam":"DeepSeek"},{"name":"DeepSeek V4 Flash Fast","id":"deepseek/deepseek-v4-flash-fast","ctx":"1M","ctxNum":1000000,"in":0.252,"out":0.504,"cr":0.07,"ep":["/chat/completions"],"fam":"DeepSeek"},{"name":"Ling 3.1 Flash","id":"inclusionai/ling-3.1-flash","ctx":"262K","ctxNum":262000,"in":0.27,"out":0.81,"cr":0.06,"ep":["/chat/completions"],"fam":"Ling"},{"name":"Ling 3.1 Flash 1019","id":"inclusionai/ling-3.1-flash-1019","ctx":"1M","ctxNum":1000000,"in":0.27,"out":0.81,"cr":0.06,"ep":["/chat/completions"],"fam":"Ling"},{"name":"DeepSeek V4.1 Flash","id":"deepseek/deepseek-v4.1-flash","ctx":"1M","ctxNum":1000000,"in":0.27,"out":1.08,"cr":0.003,"ep":["/chat/completions","/responses","/messages"],"fam":"DeepSeek"},{"name":"MiniMax M2.5","id":"MiniMaxAI/MiniMax-M2.5","ctx":"200K","ctxNum":200000,"in":0.27,"out":1.08,"cr":0.03,"ep":["/chat/completions","/responses"],"fam":"MiniMax"},{"name":"MiniMax M2.7","id":"MiniMaxAI/MiniMax-M2.7","ctx":"200K","ctxNum":200000,"in":0.27,"out":1.08,"cr":0.06,"ep":["/chat/completions","/responses"],"fam":"MiniMax"},{"name":"MiniMax M3","id":"MiniMaxAI/MiniMax-M3","ctx":"1M","ctxNum":1000000,"in":0.27,"out":1.08,"cr":0.06,"ep":["/chat/completions","/responses"],"fam":"MiniMax"},{"name":"Qwen 3.8 27B","id":"Qwen/Qwen3.8-27B","ctx":"262K","ctxNum":262000,"in":0.279,"out":2.007,"cr":0.04,"ep":["/chat/completions","/responses"],"fam":"Qwen"},{"name":"Qwen 3.7 Plus","id":"Qwen/Qwen3.7-Plus","ctx":"1M","ctxNum":1000000,"in":0.288,"out":1.152,"cr":0.08,"ep":["/chat/completions","/responses"],"fam":"Qwen"},{"name":"GLM-5.3 FlashX","id":"z-ai/glm-5.3-flashx","ctx":"1M","ctxNum":1000000,"in":0.333,"out":1.125,"cr":0.075,"ep":["/chat/completions","/responses"],"fam":"GLM"},{"name":"MiMo V2.6 Pro","id":"xiaomi/mimo-v2.6-pro","ctx":"1M","ctxNum":1000000,"in":0.38925,"out":0.783,"cr":0.0036,"ep":["/chat/completions","/responses"],"fam":"MiMo"},{"name":"Inkling Small","id":"thinkingmachines/inkling-small","ctx":"1M","ctxNum":1000000,"in":0.405,"out":1.08,"cr":0.1,"ep":["/chat/completions","/responses"],"fam":"Inkling"},{"name":"Nemotron 3 Ultra","id":"nvidia/nemotron-3-ultra-550b-a55b","ctx":"1M","ctxNum":1000000,"in":0.45,"out":2.07,"cr":0.12,"ep":["/chat/completions","/responses"],"fam":"Nemotron"},{"name":"Qwen 3.6 Plus","id":"Qwen/Qwen3.6-Plus","ctx":"200K","ctxNum":200000,"in":0.45,"out":2.7,"cr":0.1,"ep":["/chat/completions","/responses"],"fam":"Qwen"},{"name":"LongCat 2.0","id":"meituan/LongCat-2.0","ctx":"1M","ctxNum":1000000,"in":0.4725,"out":1.8675,"cr":0.006,"ep":["/chat/completions"],"fam":"LongCat"},{"name":"DeepSeek V4.1 Flash Fast","id":"deepseek/deepseek-v4.1-flash-fast","ctx":"1M","ctxNum":1000000,"in":0.54,"out":2.16,"cr":0.016,"ep":["/chat/completions","/responses"],"fam":"DeepSeek"},{"name":"Kimi K2.5","id":"moonshotai/Kimi-K2.5","ctx":"256K","ctxNum":256000,"in":0.54,"out":2.7,"cr":0.1,"ep":["/chat/completions","/responses"],"fam":"Kimi"},{"name":"Mistral Large 4","id":"mistral/mistral-large-4","ctx":"524K","ctxNum":524000,"in":0.63,"out":1.89,"cr":0.14,"ep":["/chat/completions","/responses"],"fam":"Mistral"},{"name":"Tencent Hy4","id":"tencent/hy4","ctx":"1M","ctxNum":1000000,"in":0.63801,"out":1.913265,"cr":0.042,"ep":["/chat/completions"],"fam":"Tencent"},{"name":"Kimi K2.6","id":"moonshotai/Kimi-K2.6","ctx":"256K","ctxNum":256000,"in":0.675,"out":3.069,"cr":0.16,"ep":["/chat/completions","/responses"],"fam":"Kimi"},{"name":"Gemini 3.7 Flash","id":"google/gemini-3.7-flash","ctx":"1M","ctxNum":1000000,"in":0.675,"out":3.375,"cr":0.15,"ep":["/chat/completions"],"fam":"Gemini"},{"name":"Gemini 3.8 Flash","id":"google/gemini-3.8-flash","ctx":"1M","ctxNum":1000000,"in":0.675,"out":3.375,"cr":0.15,"ep":["/chat/completions","/responses"],"fam":"Gemini"},{"name":"Kimi K2.7 Code","id":"moonshotai/Kimi-K2.7-Code","ctx":"256K","ctxNum":256000,"in":0.705375,"out":3.15,"cr":0.19,"ep":["/chat/completions","/responses"],"fam":"Kimi"},{"name":"Tencent Hy4 Preview","id":"tencent/hy4-preview","ctx":"1M","ctxNum":1000000,"in":0.7506,"out":2.2509,"cr":0.042,"ep":["/chat/completions"],"fam":"Tencent"},{"name":"Step 5 Preview","id":"stepfun/Step-5-Preview","ctx":"1M","ctxNum":1000000,"in":0.9,"out":2.43,"cr":0.05,"ep":["/chat/completions","/responses"],"fam":"Step"},{"name":"GLM-5","id":"zai-org/GLM-5","ctx":"200K","ctxNum":200000,"in":0.9,"out":2.88,"cr":0.2,"ep":["/chat/completions","/responses"],"fam":"GLM"},{"name":"Inkling","id":"thinkingmachines/inkling","ctx":"256K","ctxNum":256000,"in":0.9,"out":3.645,"cr":0.17,"ep":["/chat/completions","/responses"],"fam":"Inkling"},{"name":"DeepSeek V4 Pro","id":"deepseek/deepseek-v4-pro","ctx":"1M","ctxNum":1000000,"in":0.99,"out":2.385,"cr":0.022,"ep":["/chat/completions","/responses"],"fam":"DeepSeek"},{"name":"Muse Spark 1.2","id":"meta/muse-spark-1.2","ctx":"1M","ctxNum":1000000,"in":1.125,"out":3.825,"cr":0.15,"ep":["/chat/completions","/responses"],"fam":"Muse"},{"name":"Muse Spark 1.3","id":"meta/muse-spark-1.3","ctx":"1M","ctxNum":1000000,"in":1.125,"out":3.825,"cr":0.15,"ep":["/chat/completions","/responses"],"fam":"Muse"},{"name":"Muse Spark Open","id":"meta/muse-spark-open","ctx":"1M","ctxNum":1000000,"in":1.125,"out":3.825,"cr":0.15,"ep":["/chat/completions","/responses"],"fam":"Muse"},{"name":"Qwen 3.6 Max Preview","id":"Qwen/Qwen3.6-Max-Preview","ctx":"200K","ctxNum":200000,"in":1.179,"out":7.092,"cr":0.26,"ep":["/chat/completions","/responses"],"fam":"Qwen"},{"name":"GLM-5.1","id":"zai-org/GLM-5.1","ctx":"200K","ctxNum":200000,"in":1.251,"out":3.96,"cr":0.26,"ep":["/chat/completions","/responses"],"fam":"GLM"},{"name":"GLM-5.2","id":"zai-org/GLM-5.2","ctx":"1M","ctxNum":1000000,"in":1.26,"out":3.96,"cr":0.26,"ep":["/chat/completions","/responses"],"fam":"GLM"},{"name":"GLM-5.3","id":"zai-org/GLM-5.3","ctx":"1M","ctxNum":1000000,"in":1.26,"out":3.96,"cr":0.26,"ep":["/chat/completions","/responses"],"fam":"GLM"},{"name":"Qwen 4 Max","id":"Qwen/Qwen4-Max","ctx":"1M","ctxNum":1000000,"in":1.2825,"out":3.8475,"cr":0.075,"ep":["/chat/completions","/responses"],"fam":"Qwen"},{"name":"Kimi K2.7 Code HighSpeed","id":"moonshotai/Kimi-K2.7-Code-Highspeed","ctx":"262K","ctxNum":262000,"in":1.71,"out":7.2,"cr":0.38,"ep":["/chat/completions","/responses"],"fam":"Kimi"},{"name":"Grok 4.5","id":"xai/grok-4.5","ctx":"500K","ctxNum":500000,"in":1.8,"out":5.4,"cr":0.5,"ep":["/chat/completions","/responses"],"fam":"Grok"},{"name":"Grok 4.6","id":"xai/grok-4.6","ctx":"500K","ctxNum":500000,"in":1.8,"out":5.4,"cr":0.5,"ep":["/chat/completions","/responses"],"fam":"Grok"},{"name":"Grok 4.7","id":"xai/grok-4.7","ctx":"500K","ctxNum":500000,"in":1.8,"out":5.4,"cr":0.5,"ep":["/chat/completions","/responses"],"fam":"Grok"},{"name":"Qwen 3.8 Max","id":"Qwen/Qwen3.8-Max","ctx":"1M","ctxNum":1000000,"in":1.8,"out":5.4,"cr":0.25,"ep":["/chat/completions","/responses"],"fam":"Qwen"},{"name":"Qwen 3.8 Max 0902","id":"Qwen/Qwen3.8-Max-0902","ctx":"1M","ctxNum":1000000,"in":1.8,"out":5.4,"cr":0.25,"ep":["/chat/completions"],"fam":"Qwen"},{"name":"Claude Sonnet 5.5","id":"claude-sonnet-5-5","ctx":"1M","ctxNum":1000000,"in":1.8,"out":9.0,"cr":0.1,"ep":["/messages"],"fam":"Claude"},{"name":"Kimi K3.1 Pro","id":"moonshotai/Kimi-K3.1-Pro","ctx":"1M","ctxNum":1000000,"in":1.8,"out":9.0,"cr":0.2,"ep":["/chat/completions","/responses"],"fam":"Kimi"},{"name":"GLM-5.2 Fast","id":"zai-org/GLM-5.2-Fast","ctx":"1M","ctxNum":1000000,"in":2.205,"out":6.93,"cr":0.5,"ep":["/chat/completions","/responses"],"fam":"GLM"},{"name":"Qwen 3.7 Max","id":"Qwen/Qwen3.7-Max","ctx":"1M","ctxNum":1000000,"in":2.25,"out":6.75,"cr":0.5,"ep":["/chat/completions","/responses"],"fam":"Qwen"},{"name":"Kimi K3","id":"moonshotai/Kimi-K3","ctx":"1M","ctxNum":1000000,"in":2.7,"out":13.5,"cr":0.3,"ep":["/chat/completions","/responses","/messages"],"fam":"Kimi"},{"name":"Qwen 3.8 Max Prime","id":"Qwen/Qwen3.8-Max-Prime","ctx":"1M","ctxNum":1000000,"in":3.6,"out":10.8,"cr":0.5,"ep":["/chat/completions","/responses"],"fam":"Qwen"},{"name":"GPT-5.6 Sol","id":"gpt-5.6-sol","ctx":"1.1M","ctxNum":1100000,"in":3.6,"out":18.0,"cr":0.5,"ep":["/chat/completions","/responses"],"fam":"GPT"},{"name":"MiMo V2.6 Pro UltraSpeed","id":"xiaomi/mimo-v2.6-pro-ultraspeed","ctx":"1M","ctxNum":1000000,"in":3.915,"out":7.83,"cr":0.036,"ep":["/chat/completions","/responses"],"fam":"MiMo"}];
@@ -639,6 +759,60 @@ document.querySelectorAll('.tabs').forEach(t => {
     b.classList.add('on'); panels[i] && panels[i].classList.add('on');
   }));
 });
+
+/* ---------- distribution + connect modal ---------- */
+const AGGREGATORS = [
+  { group: 'routers', name: 'OpenRouter', url: 'https://openrouter.ai' },
+  { group: 'routers', name: 'Hugging Face', url: 'https://huggingface.co' },
+  { group: 'routers', name: 'Requesty', url: 'https://requesty.ai' },
+  { group: 'routers', name: 'Eden AI', url: 'https://www.edenai.co' },
+  { group: 'routers', name: 'AI/ML API', url: 'https://aimlapi.com' },
+  { group: 'routers', name: 'Portkey', url: 'https://portkey.ai' },
+  { group: 'routers', name: 'Bifrost', url: 'https://getbifrost.ai' },
+  { group: 'routers', name: 'LiteLLM', url: 'https://models.litellm.ai' },
+  { group: 'routers', name: 'Martian', url: 'https://withmartian.com' },
+  { group: 'routers', name: 'Unify', url: 'https://unify.ai' },
+  { group: 'routers', name: 'Helicone', url: 'https://www.helicone.ai' },
+  { group: 'routers', name: 'Vercel AI Gateway', url: 'https://vercel.com/ai-gateway' },
+  { group: 'routers', name: 'LLM Models', url: 'https://llmmodels.org' },
+  { group: 'routers', name: 'LLM Price Check', url: 'https://llmpricecheck.com' },
+  { group: 'routers', name: 'Artificial Analysis', url: 'https://artificialanalysis.ai' },
+  { group: 'direct', name: 'Together AI', url: 'https://together.ai' },
+  { group: 'direct', name: 'Fireworks', url: 'https://fireworks.ai' },
+  { group: 'direct', name: 'DeepInfra', url: 'https://deepinfra.com' },
+  { group: 'direct', name: 'Replicate', url: 'https://replicate.com' },
+  { group: 'direct', name: 'Fal', url: 'https://fal.ai' },
+  { group: 'direct', name: 'Baseten', url: 'https://baseten.co' },
+  { group: 'direct', name: 'Novita', url: 'https://novita.ai' },
+  { group: 'direct', name: 'Nebius', url: 'https://nebius.com' },
+  { group: 'direct', name: 'Parasail', url: 'https://parasail.io' },
+  { group: 'direct', name: 'Groq', url: 'https://groq.com' },
+  { group: 'direct', name: 'Cerebras', url: 'https://cerebras.ai' },
+  { group: 'direct', name: 'SambaNova', url: 'https://cloud.sambanova.ai' },
+  { group: 'direct', name: 'AWS Bedrock', url: 'https://aws.amazon.com/bedrock' },
+  { group: 'direct', name: 'Google Vertex AI', url: 'https://cloud.google.com/vertex-ai' },
+];
+const aggLink = (a) => `<a class="agg" href="${a.url}" target="_blank" rel="noopener"><span>${a.name}</span><i>↗</i></a>`;
+const routers = AGGREGATORS.filter(a => a.group === 'routers');
+const direct = AGGREGATORS.filter(a => a.group === 'direct');
+document.getElementById('agg-routers').innerHTML = routers.map(aggLink).join('');
+document.getElementById('agg-direct').innerHTML = direct.map(aggLink).join('');
+document.getElementById('modal-agg').innerHTML =
+  `<div class="agg-label">Routers &amp; catalogs</div><div class="agg-grid">${routers.map(aggLink).join('')}</div>` +
+  `<div class="agg-label">Direct providers &amp; clouds</div><div class="agg-grid">${direct.map(aggLink).join('')}</div>`;
+const connectModal = document.getElementById('connect-modal');
+const openConnect = document.getElementById('open-connect');
+const closeConnect = () => {
+  if (connectModal.close) connectModal.close(); else connectModal.removeAttribute('open');
+  document.body.style.overflow = '';
+};
+openConnect.addEventListener('click', () => {
+  if (connectModal.showModal) connectModal.showModal(); else connectModal.setAttribute('open', '');
+  document.body.style.overflow = 'hidden';
+});
+connectModal.addEventListener('click', e => { if (e.target === connectModal) closeConnect(); });
+connectModal.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeConnect()));
+connectModal.addEventListener('close', () => { document.body.style.overflow = ''; });
 
 /* ---------- model table ---------- */
 const state = { q:'', fam:'All families', sort:'in-asc' };
