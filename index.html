@@ -8,7 +8,7 @@
 <title>Cayman AI — 71 AI Models Through Your Provider</title>
 <meta name="description" content="Cayman AI distributes 71 AI models through the routers, marketplaces and clouds you already use. OpenAI- and Anthropic-compatible.">
 <meta property="og:title" content="Cayman AI — 71 AI Models Through Your Provider">
-<meta property="og:description" content="71 AI models, available through 29 distribution partners. Pick a provider and connect your coding assistant.">
+<meta property="og:description" content="71 AI models, available through 15 distribution partners. Pick a provider and connect your coding assistant.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -272,10 +272,10 @@ footer{position:relative;z-index:4;margin-top:80px;border-top:1px solid var(--li
 <section id="top" class="hero wrap">
   <div class="hero-grid">
     <div>
-      <div class="kicker">AI inference · 29 distribution partners</div>
+      <div class="kicker">AI inference · 15 distribution partners</div>
       <h1><span class="glitch" data-text="CAYMAN AI">CAYMAN AI</span></h1>
       <p class="hero-sub">71 AI models. <em>One distribution network.</em></p>
-      <p class="muted">Cayman AI distributes 71 language models across the routers, marketplaces and clouds you already use. Pick a provider, connect your coding assistant, and start building.</p>
+      <p class="muted">Cayman AI distributes 71 language models across the routers and catalogs you already use. Pick a provider, connect your coding assistant, and start building.</p>
       <div class="hero-cta">
         <button class="btn" id="open-connect" type="button">Connect via a provider</button>
       </div>
@@ -283,7 +283,7 @@ footer{position:relative;z-index:4;margin-top:80px;border-top:1px solid var(--li
         <span class="chip hot">OpenAI compatible</span>
         <span class="chip">Anthropic messages</span>
         <span class="chip">SSE streaming</span>
-        <span class="chip">29 distribution partners</span>
+        <span class="chip">15 distribution partners</span>
       </div>
     </div>
     <div aria-hidden="true"><div class="reticle"><i></i><i></i><i></i><b></b></div></div>
@@ -294,13 +294,11 @@ footer{position:relative;z-index:4;margin-top:80px;border-top:1px solid var(--li
   <div class="reveal">
     <div class="kicker">// 01 · Distribution</div>
     <h2>Available through your <span>providers</span></h2>
-    <p class="lede">Cayman AI models are being listed across 29 routers, marketplaces and clouds. Availability rolls out per provider — pick the one you already use.</p>
+    <p class="lede">Cayman AI models are being listed across 15 routers and catalogs. Availability rolls out per provider — pick the one you already use.</p>
   </div>
   <div class="reveal">
     <div class="agg-label">Routers &amp; catalogs</div>
     <div class="agg-grid" id="agg-routers"></div>
-    <div class="agg-label">Hosting partners &amp; clouds</div>
-    <div class="agg-grid" id="agg-direct"></div>
   </div>
 </section>
 
@@ -519,7 +517,7 @@ Model ID    YOUR_MODEL_ID</pre></div>
     <button class="modal-x" type="button" data-close aria-label="Close">×</button>
   </div>
   <div class="modal-body">
-    <p>Cayman AI models are listing across these routers, marketplaces and clouds. Pick one to connect.</p>
+    <p>Cayman AI models are listing across these routers and catalogs. Pick one to connect.</p>
     <div id="modal-agg"></div>
   </div>
   <div class="modal-actions">
@@ -632,29 +630,12 @@ const AGGREGATORS = [
   { group: 'routers', name: 'LLM Models', url: 'https://llmmodels.org' },
   { group: 'routers', name: 'LLM Price Check', url: 'https://llmpricecheck.com' },
   { group: 'routers', name: 'Artificial Analysis', url: 'https://artificialanalysis.ai' },
-  { group: 'direct', name: 'Together AI', url: 'https://together.ai' },
-  { group: 'direct', name: 'Fireworks', url: 'https://fireworks.ai' },
-  { group: 'direct', name: 'DeepInfra', url: 'https://deepinfra.com' },
-  { group: 'direct', name: 'Replicate', url: 'https://replicate.com' },
-  { group: 'direct', name: 'Fal', url: 'https://fal.ai' },
-  { group: 'direct', name: 'Baseten', url: 'https://baseten.co' },
-  { group: 'direct', name: 'Novita', url: 'https://novita.ai' },
-  { group: 'direct', name: 'Nebius', url: 'https://nebius.com' },
-  { group: 'direct', name: 'Parasail', url: 'https://parasail.io' },
-  { group: 'direct', name: 'Groq', url: 'https://groq.com' },
-  { group: 'direct', name: 'Cerebras', url: 'https://cerebras.ai' },
-  { group: 'direct', name: 'SambaNova', url: 'https://cloud.sambanova.ai' },
-  { group: 'direct', name: 'AWS Bedrock', url: 'https://aws.amazon.com/bedrock' },
-  { group: 'direct', name: 'Google Vertex AI', url: 'https://cloud.google.com/vertex-ai' },
 ];
 const aggLink = (a) => `<a class="agg" href="${a.url}" target="_blank" rel="noopener"><span>${a.name}</span><i>↗</i></a>`;
 const routers = AGGREGATORS.filter(a => a.group === 'routers');
-const direct = AGGREGATORS.filter(a => a.group === 'direct');
 document.getElementById('agg-routers').innerHTML = routers.map(aggLink).join('');
-document.getElementById('agg-direct').innerHTML = direct.map(aggLink).join('');
 document.getElementById('modal-agg').innerHTML =
-  `<div class="agg-label">Routers &amp; catalogs</div><div class="agg-grid">${routers.map(aggLink).join('')}</div>` +
-  `<div class="agg-label">Hosting partners &amp; clouds</div><div class="agg-grid">${direct.map(aggLink).join('')}</div>`;
+  `<div class="agg-label">Routers &amp; catalogs</div><div class="agg-grid">${routers.map(aggLink).join('')}</div>`;
 const connectModal = document.getElementById('connect-modal');
 const openConnect = document.getElementById('open-connect');
 const closeConnect = () => {
