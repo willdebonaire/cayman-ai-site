@@ -6,19 +6,19 @@
 <a class="back" href="/cayman-ai-site/">← Cayman AI</a>
 <h1>Data Processing Policy</h1>
 <div class="meta">Last updated: November 27, 2026</div>
-<p>This page describes how Cayman AI handles data sent through its OpenAI-compatible API and how requests are routed to upstream inference providers.</p>
+<p>This page describes how Cayman AI handles data sent through its OpenAI-compatible API and how requests are processed.</p>
 <h2>1. Purpose</h2>
-<p>Cayman AI is an inference gateway. It receives API requests, forwards them to an upstream provider for inference, and returns the result. It does not use customer content to train models and does not sell customer data.</p>
+<p>Cayman AI is an inference service. It receives API requests, processes them and returns the result. It does not use customer content to train models and does not sell customer data.</p>
 <h2>2. Data categories</h2>
 <ul><li>Request content: prompts, messages and permitted media inputs.</li><li>Response content: generated text or other permitted outputs.</li><li>Metadata: model, token counts, timestamps, latency, errors and account identifiers.</li></ul>
-<h2>3. Upstream providers</h2>
-<p>Requests are served by Command Code. The upstream provider processes the request to generate the response and may apply its own data policies. We aim to route only to providers that support the data handling terms applicable to your request.</p>
+<h2>3. Infrastructure providers</h2>
+<p>Requests are processed by Cayman AI’s infrastructure providers. Those providers process the request to generate the response and may apply their own data policies. We aim to route only to providers that support the data handling terms applicable to your request.</p>
 <h2>4. Zero data retention</h2>
-<p>Send <code>x-cmd-zdr: 1</code> on a request to require zero data retention. If no zero-data-retention upstream is available for the selected model, the request fails with <code>422 cmd_zdr_no_providers</code> instead of falling back to a non-ZDR provider.</p>
+<p>Send <code>x-cmd-zdr: 1</code> on a request to require zero data retention. If no zero-data-retention route is available for the selected model, the request fails with <code>422 cmd_zdr_no_providers</code> instead of falling back to a non-ZDR route.</p>
 <h2>5. Retention</h2>
 <p>Prompt and completion content is not retained by default. Operational logs are retained for up to 30 days for security, reliability and billing, unless a longer period is required by law or to resolve a dispute.</p>
 <h2>6. Subprocessors</h2>
-<ul><li>Command Code — upstream inference.</li><li>GitHub Pages — public website hosting.</li><li>Namecheap Private Email — business email.</li></ul>
+<ul><li>Infrastructure providers — request processing.</li><li>GitHub Pages — public website hosting.</li><li>Namecheap Private Email — business email.</li></ul>
 <h2>7. Contact</h2>
 <p>Debonaire Group — <a href="mailto:keys@cayman.ai">keys@cayman.ai</a></p>
 </main></body></html>

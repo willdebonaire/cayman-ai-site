@@ -397,7 +397,7 @@ Model ID    YOUR_MODEL_ID</pre></div>
   <div class="reveal">
     <div class="kicker">// 03 · Model catalog</div>
     <h2>Explore the <span>models</span></h2>
-    <p class="lede">71 text models, priced per 1M tokens. Sorted by input price — deliberately not the order of the upstream plan. Filter by family, search by name or endpoint.</p>
+    <p class="lede">71 text models, priced per 1M tokens. Sorted by input price. Filter by family, search by name or endpoint.</p>
   </div>
   <div class="toolbar reveal">
     <input class="search" id="model-search" type="search" placeholder="Search 71 models…" aria-label="Search models">
@@ -416,7 +416,7 @@ Model ID    YOUR_MODEL_ID</pre></div>
       <tbody id="model-rows"></tbody>
     </table>
   </div>
-  <p style="color:var(--muted);font-size:12px;margin:12px 0 0">Prices in USD per 1M tokens. Cache-read pricing applies when the upstream supports prompt caching. Rates may change; the price at request time is authoritative.</p>
+  <p style="color:var(--muted);font-size:12px;margin:12px 0 0">Prices in USD per 1M tokens. Cache-read pricing applies when prompt caching is supported. Rates may change; the price at request time is authoritative.</p>
   <noscript><p style="color:var(--amber)">Enable JavaScript to render the model catalog and calculator.</p></noscript>
 </section>
 
@@ -479,10 +479,10 @@ Model ID    YOUR_MODEL_ID</pre></div>
     <details open><summary>How do I connect to Cayman AI?</summary><p>Through a distribution partner. Pick a router or marketplace from the grid, add the Cayman AI models to your workspace, and use that provider's endpoint and key. There is no separate Cayman API endpoint.</p></details>
     <details><summary>Which models are available?</summary><p>71 text models across DeepSeek, GLM, Qwen, Kimi, MiniMax, Claude, GPT, Gemini, Grok and more. The catalog above shows context, per-1M pricing and the routes each model serves.</p></details>
     <details><summary>Do you support streaming?</summary><p>Yes. Set <span class="mono">stream: true</span> on chat, responses or messages. Usage arrives on the final SSE chunk automatically.</p></details>
-    <details><summary>Do you support tool calling and structured output?</summary><p>Tool arrays pass through on chat and responses. Whether a specific model supports tools, structured output or reasoning depends on the upstream model; check the model's behavior before relying on it.</p></details>
+    <details><summary>Do you support tool calling and structured output?</summary><p>Tool arrays pass through on chat and responses. Whether a specific model supports tools, structured output or reasoning depends on the selected model; check the model's behavior before relying on it.</p></details>
     <details><summary>Do you offer embeddings, image or audio models?</summary><p>Not today. Cayman AI is text-first: chat, responses, messages and the decision endpoint. We will announce other modalities when they land.</p></details>
     <details><summary>How do I get access?</summary><p>Cayman AI models are available through the distribution network above. Pick a provider and use its key; no separate Cayman account is required.</p></details>
-    <details><summary>Is zero data retention available?</summary><p>ZDR depends on your distribution provider and the upstream route. Ask your provider whether the Cayman AI model you are calling is covered.</p></details>
+    <details><summary>Is zero data retention available?</summary><p>ZDR depends on your distribution provider and the route used for your request. Ask your provider whether the Cayman AI model you are calling is covered.</p></details>
     <details><summary>How does billing work?</summary><p>Billing is handled by your distribution provider. Cayman AI model rates are per 1M input, output and cache-read tokens as listed in the catalog.</p></details>
   </div>
 </section>
