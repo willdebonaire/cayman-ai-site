@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMwNTA3MGQiLz48cGF0aCBkPSJNNDIgMjJhMTQgMTQgMCAxIDAgMCAyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDBlYWZmIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjQ2IiBjeT0iMzIiIHI9IjUiIGZpbGw9IiNmZjJmOTIiLz48L3N2Zz4=">
-<title>Cayman AI — Offshore Inference Grid</title>
-<meta name="description" content="Cayman AI is an OpenAI- and Anthropic-compatible inference grid. 71 models, streaming, tools, cache-aware pricing. One endpoint.">
-<meta property="og:title" content="Cayman AI — Offshore Inference Grid">
-<meta property="og:description" content="Replicant-grade inference. One OpenAI-compatible endpoint, 71 models, streaming and ZDR.">
+<title>Cayman AI — 71 AI Models Through Your Provider</title>
+<meta name="description" content="Cayman AI distributes 71 AI models through the routers, marketplaces and clouds you already use. OpenAI- and Anthropic-compatible.">
+<meta property="og:title" content="Cayman AI — 71 AI Models Through Your Provider">
+<meta property="og:description" content="71 AI models, available through 29 distribution partners. Pick a provider and connect your coding assistant.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -198,9 +198,9 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .agg:hover{border-color:rgba(255,47,146,.5);background:rgba(255,47,146,.06);color:#fff;transform:translateY(-1px);box-shadow:0 12px 30px -22px var(--magenta)}
 .agg i{font-style:normal;font-family:"Share Tech Mono",monospace;color:var(--cyan);font-size:12px}
 /* modal */
-dialog{border:1px solid rgba(0,234,255,.3);border-radius:16px;background:linear-gradient(180deg,#0b111a,#070b12);color:var(--ink);padding:0;max-width:760px;width:calc(100% - 32px);max-height:86vh;display:flex;flex-direction:column;box-shadow:0 40px 120px -30px rgba(0,234,255,.35)}
+dialog{border:1px solid rgba(0,234,255,.3);border-radius:16px;background:linear-gradient(180deg,#0b111a,#070b12);color:var(--ink);padding:0;max-width:760px;width:calc(100% - 32px);max-height:86vh;box-shadow:0 40px 120px -30px rgba(0,234,255,.35)}
 dialog::backdrop{background:rgba(2,4,8,.8);backdrop-filter:blur(6px)}
-dialog[open]{animation:modalIn .25s ease-out}
+dialog[open]{display:flex;flex-direction:column;animation:modalIn .25s ease-out}
 @keyframes modalIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 .modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}
 .modal-head .kicker{margin-bottom:2px}
@@ -272,12 +272,12 @@ footer{position:relative;z-index:4;margin-top:80px;border-top:1px solid var(--li
 <section id="top" class="hero wrap">
   <div class="hero-grid">
     <div>
-      <div class="kicker">Node 2099 · Offshore inference grid</div>
+      <div class="kicker">AI inference · 29 distribution partners</div>
       <h1><span class="glitch" data-text="CAYMAN AI">CAYMAN AI</span></h1>
-      <p class="hero-sub">Replicant-grade inference. <em>Rain or shine.</em></p>
-      <p class="muted">71 models, streaming SSE, tool pass-through and cache-aware pricing — available through the routers and marketplaces on the grid. Step out of the rain and into the grid.</p>
+      <p class="hero-sub">71 AI models. <em>One distribution network.</em></p>
+      <p class="muted">Cayman AI distributes 71 language models across the routers, marketplaces and clouds you already use. Pick a provider, connect your coding assistant, and start building.</p>
       <div class="hero-cta">
-        <button class="btn" id="open-connect" type="button">Connect now</button>
+        <button class="btn" id="open-connect" type="button">Connect via a provider</button>
       </div>
       <div class="chips">
         <span class="chip hot">OpenAI compatible</span>
@@ -293,8 +293,8 @@ footer{position:relative;z-index:4;margin-top:80px;border-top:1px solid var(--li
 <section id="distribution" class="wrap">
   <div class="reveal">
     <div class="kicker">// 01 · Distribution</div>
-    <h2>On the <span>grid</span></h2>
-    <p class="lede">Cayman AI models are listing across the routers, marketplaces and clouds you already use. Availability rolls out per provider — pick the distribution partner you already trust.</p>
+    <h2>Available through your <span>providers</span></h2>
+    <p class="lede">Cayman AI models are being listed across 29 routers, marketplaces and clouds. Availability rolls out per provider — pick the one you already use.</p>
   </div>
   <div class="reveal">
     <div class="agg-label">Routers &amp; catalogs</div>
@@ -307,7 +307,7 @@ footer{position:relative;z-index:4;margin-top:80px;border-top:1px solid var(--li
 <section id="harnesses" class="wrap">
   <div class="reveal">
     <div class="kicker">// 02 · Agent harnesses</div>
-    <h2>Bring your own <span>harness</span></h2>
+    <h2>Connect your <span>coding assistant</span></h2>
     <p class="lede">Pick your distribution provider, then point your harness at that provider's endpoint and key. The connection shape is the same across routers.</p>
   </div>
   <div class="card pad reveal">
@@ -398,7 +398,7 @@ Model ID    YOUR_MODEL_ID</pre></div>
 <section id="models" class="wrap">
   <div class="reveal">
     <div class="kicker">// 03 · Model catalog</div>
-    <h2>Choose your <span>replicant</span></h2>
+    <h2>Explore the <span>models</span></h2>
     <p class="lede">71 text models, priced per 1M tokens. Sorted by input price — deliberately not the order of the upstream plan. Filter by family, search by name or endpoint.</p>
   </div>
   <div class="toolbar reveal">
@@ -425,7 +425,7 @@ Model ID    YOUR_MODEL_ID</pre></div>
 <section id="pricing" class="wrap">
   <div class="reveal">
     <div class="kicker">// 04 · Pricing</div>
-    <h2>Pay for <span>signal</span>, not noise</h2>
+    <h2>Simple, usage-based <span>pricing</span></h2>
     <p class="lede">Usage-based, per 1M tokens. No seats, no platform fee on inference. Bring a workload and we will size it.</p>
   </div>
   <div class="plans">
@@ -475,7 +475,7 @@ Model ID    YOUR_MODEL_ID</pre></div>
 <section id="faq" class="wrap">
   <div class="reveal">
     <div class="kicker">// 05 · FAQ</div>
-    <h2>Questions from the <span>precinct</span></h2>
+    <h2>Frequently asked <span>questions</span></h2>
   </div>
   <div class="reveal">
     <details open><summary>How do I connect to Cayman AI?</summary><p>Through a distribution partner. Pick a router or marketplace from the grid, add the Cayman AI models to your workspace, and use that provider's endpoint and key. There is no separate Cayman API endpoint.</p></details>
@@ -494,7 +494,7 @@ Model ID    YOUR_MODEL_ID</pre></div>
   <div class="foot">
     <div>
       <div class="brand">CAYMAN<b>//</b>AI</div>
-      <p>Offshore inference grid. OpenAI and Anthropic compatible. Built for the rain.</p>
+      <p>AI model distribution. OpenAI and Anthropic compatible.</p>
     </div>
     <nav aria-label="Footer">
       <a href="mailto:keys@cayman.ai">keys@cayman.ai</a>
@@ -514,7 +514,7 @@ Model ID    YOUR_MODEL_ID</pre></div>
   <div class="modal-head">
     <div>
       <div class="kicker">// Distribution</div>
-      <h3 id="connect-modal-title">Connect through the grid</h3>
+      <h3 id="connect-modal-title">Connect through a provider</h3>
     </div>
     <button class="modal-x" type="button" data-close aria-label="Close">×</button>
   </div>
