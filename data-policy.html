@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Processing Policy — Cayman AI</title>
+<style>body{margin:0;background:#05070d;color:#dbe7f5;font:16px/1.7 system-ui,sans-serif}main{max-width:820px;margin:0 auto;padding:48px 22px 80px}h1,h2{font-family:system-ui,sans-serif;letter-spacing:.02em}h1{font-size:30px;margin:0 0 6px}h2{font-size:17px;margin:30px 0 8px;color:#00eaff}p,li{color:#a9bdd1}a{color:#00eaff}.meta{color:#7f93ab;font-size:13px;margin-bottom:28px}.back{display:inline-block;margin-bottom:24px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}</style>
+</head><body><main>
+<a class="back" href="/cayman-ai-site/">← Cayman AI</a>
+<h1>Data Processing Policy</h1>
+<div class="meta">Last updated: November 27, 2026</div>
+<p>This page describes how Cayman AI handles data sent through its OpenAI-compatible API and how requests are routed to upstream inference providers.</p>
+<h2>1. Purpose</h2>
+<p>Cayman AI is an inference gateway. It receives API requests, forwards them to an upstream provider for inference, and returns the result. It does not use customer content to train models and does not sell customer data.</p>
+<h2>2. Data categories</h2>
+<ul><li>Request content: prompts, messages and permitted media inputs.</li><li>Response content: generated text or other permitted outputs.</li><li>Metadata: model, token counts, timestamps, latency, errors and account identifiers.</li></ul>
+<h2>3. Upstream providers</h2>
+<p>Requests are served by Command Code. The upstream provider processes the request to generate the response and may apply its own data policies. We aim to route only to providers that support the data handling terms applicable to your request.</p>
+<h2>4. Zero data retention</h2>
+<p>Send <code>x-cmd-zdr: 1</code> on a request to require zero data retention. If no zero-data-retention upstream is available for the selected model, the request fails with <code>422 cmd_zdr_no_providers</code> instead of falling back to a non-ZDR provider.</p>
+<h2>5. Retention</h2>
+<p>Prompt and completion content is not retained by default. Operational logs are retained for up to 30 days for security, reliability and billing, unless a longer period is required by law or to resolve a dispute.</p>
+<h2>6. Subprocessors</h2>
+<ul><li>Command Code — upstream inference.</li><li>GitHub Pages — public website hosting.</li><li>Namecheap Private Email — business email.</li></ul>
+<h2>7. Contact</h2>
+<p>Debonaire Group — <a href="mailto:keys@cayman.ai">keys@cayman.ai</a></p>
+</main></body></html>
